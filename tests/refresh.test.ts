@@ -29,7 +29,7 @@ test("batch formula values, target-only refresh, durable same-day upsert and cac
     ...Array(9).fill("月度"),
     "目前完成情况",
     "完成情况（财务）",
-    "每日完成（杰航）",
+    "每日完成（财务）",
     "暂未开始",
   ];
   SCOPES.forEach((g, i) => {

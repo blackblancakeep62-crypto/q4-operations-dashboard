@@ -175,14 +175,16 @@ export function buildSnapshot(
   );
   if (header < 0) throw Error("经营目标表结构变更：未发现已验证表头");
   const h = rows[header];
-  const ci = (s: string) => {
-    const i = h.indexOf(s);
-    if (i < 0) throw Error(`目标表缺列 ${s}`);
-    return i;
+  const ci = (...aliases: string[]) => {
+    for (const alias of aliases) {
+      const i = h.indexOf(alias);
+      if (i >= 0) return i;
+    }
+    throw Error(`目标表缺列 ${aliases.join("/")}`);
   };
   const current = ci("目前完成情况"),
     oct = ci("完成情况（财务）"),
-    nov = ci("每日完成（杰航）");
+    nov = ci("每日完成（财务）", "每日完成（杰航）");
   const parsedCutoff = date(rows[10]?.[19]);
   if (
     !parsedCutoff ||

@@ -253,3 +253,20 @@ test("single-group invalid field retains only its prior value", () => {
   assert.equal(s.targets["二组"].sales, 99);
   assert.deepEqual(s.blocked, ["一组"]);
 });
+
+test("November finance header is compatible with legacy and takes priority without changing metrics", () => {
+  const raw = fixture();
+  raw[sheetNames.target][10][19] = "2026-12-06";
+  const legacy = buildSnapshot(raw, "2026-12-07T01:00:00Z", "test");
+  raw[sheetNames.target][13][16] = "每日完成（财务）";
+  const finance = buildSnapshot(raw, "2026-12-07T01:00:00Z", "test");
+  assert.deepEqual(finance, legacy);
+  assert.equal(finance.cutoff, "2026-12-06");
+  for (const scope of SCOPES) assert.deepEqual(finance.targets[scope], legacy.targets[scope]);
+  // An earlier legacy label must not win over the finance label at Q14.
+  raw[sheetNames.target][13][1] = "每日完成（杰航）";
+  assert.deepEqual(buildSnapshot(raw, "2026-12-07T01:00:00Z", "test"), finance);
+  raw[sheetNames.target][13][1] = "第 1 列";
+  raw[sheetNames.target][13][16] = "Unknown header";
+  assert.throws(() => buildSnapshot(raw, "2026-12-07T01:00:00Z", "test"), /目标表缺列/);
+});
