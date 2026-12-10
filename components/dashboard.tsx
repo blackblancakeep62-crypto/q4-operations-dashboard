@@ -654,22 +654,22 @@ export default function Dashboard() {
                 {[
                   {
                     key: "completion",
-                    title: "销售目标完成率排名",
-                    period: "10—11月 · 准目标完成率",
+                    title: "Q4销售目标完成率排名",
+                    period: "10—12月累计 · 准目标完成率",
                     entries: data.rankings?.completion ?? [],
                     percent: true,
                   },
                   {
                     key: "salesGrowth",
-                    title: "11月销售额增长率排名",
-                    period: "11月对比10月",
+                    title: "12月销售额日均增长率排名",
+                    period: "12月日均对比11月日均",
                     entries: data.rankings?.salesGrowth ?? [],
                     percent: false,
                   },
                   {
                     key: "profitGrowth",
-                    title: "11月利润增长率排名",
-                    period: "11月对比10月",
+                    title: "12月利润日均增长率排名",
+                    period: "12月日均对比11月日均",
                     entries: data.rankings?.profitGrowth ?? [],
                     percent: false,
                   },
